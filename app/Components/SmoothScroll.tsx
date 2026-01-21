@@ -31,7 +31,10 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     lenisInstance = lenis;
 
     // Connect Lenis with GSAP ScrollTrigger
-    const onScroll = () => ScrollTrigger.update();
+    const onScroll = () => {
+      ScrollTrigger.update();
+    };
+    
     lenis.on('scroll', onScroll);
 
     const tickCallback = (time: number) => {
@@ -66,3 +69,5 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   return <>{children}</>;
 }
+
+

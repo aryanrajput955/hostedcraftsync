@@ -99,11 +99,31 @@ const HeroSection: React.FC = () => {
     animateColumn(column3Ref, 'down', 22);
 
     return () => {
-      // Kill all animations on unmount
-      animations.forEach(anim => {
-        if (anim) anim.kill();
-      });
+      // Kill the timeline first to stop all scheduled animations
       tl.kill();
+      
+      // Kill all individual animations
+      animations.forEach(anim => {
+        if (anim) {
+          anim.kill();
+        }
+      });
+      
+      // Kill any animations on the refs themselves
+      if (column1Ref.current) gsap.killTweensOf(column1Ref.current);
+      if (column2Ref.current) gsap.killTweensOf(column2Ref.current);
+      if (column3Ref.current) gsap.killTweensOf(column3Ref.current);
+      if (textRef.current) {
+        gsap.killTweensOf(textRef.current);
+        // Also kill animations on children
+        if (textRef.current.children) {
+          Array.from(textRef.current.children).forEach(child => {
+            gsap.killTweensOf(child);
+          });
+        }
+      }
+      if (lineRef.current) gsap.killTweensOf(lineRef.current);
+      if (subtextRef.current) gsap.killTweensOf(subtextRef.current);
     };
   }, []);
 

@@ -47,18 +47,29 @@ export default function Navbar() {
 
 	useEffect(() => {
 		if (isMenuOpen && menuRef.current) {
-			const items = menuRef.current.children
-			const anim = gsap.fromTo(
-				items,
-				{y: 50, opacity: 0},
-				{y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power3.out'}
-			)
+			const ctx = gsap.context(() => {
+				const items = Array.from(menuRef.current?.children || []) as HTMLElement[]
+				if (items.length > 0) {
+					gsap.fromTo(
+						items,
+						{y: 50, opacity: 0},
+						{y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power3.out'}
+					)
+				}
+			}, menuRef)
 			
 			return () => {
-				if (anim) anim.kill()
+				ctx.revert()
 			}
 		}
 	}, [isMenuOpen])
+
+	// Cleanup GSAP animations when component unmounts (route change)
+	useEffect(() => {
+		return () => {
+			gsap.killTweensOf([navRef.current, menuRef.current])
+		}
+	}, [])
 
 	return (
 		<nav

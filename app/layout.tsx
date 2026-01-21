@@ -3,6 +3,7 @@ import './globals.css'
 import Navbar from './Components/Header'
 import Footer from './Components/Footer'
 import SmoothScroll from './Components/SmoothScroll';
+import RouteChangeHandler from './Components/RouteChangeHandler';
 
 
 
@@ -50,12 +51,12 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className='antialiased'>
-			<Navbar />
-		
-			          <SmoothScroll>{children}</SmoothScroll>
-			<Footer />
+				<RouteChangeHandler />
+				<Navbar />
+				<SmoothScroll>{children}</SmoothScroll>
+				<Footer />
 			</body>
-
 		</html>
 	)
 }
+

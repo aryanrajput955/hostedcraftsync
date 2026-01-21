@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function ProjectsShowcase() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const projectRefs = useRef<Map<number, HTMLAnchorElement>>(new Map());
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -22,7 +22,8 @@ export default function ProjectsShowcase() {
         { opacity: 1, duration: 1.4, ease: "power3.out" }
       );
 
-      projectRefs.current.forEach((card, i) => {
+      projectsData.forEach((project, i) => {
+        const card = projectRefs.current.get(project.id);
         if (!card) return;
 
         gsap.fromTo(
@@ -84,7 +85,13 @@ export default function ProjectsShowcase() {
               key={project.id}
               href={`/case-study/${project.slug}`}
               className="group relative block"
-              ref={(el) => { projectRefs.current[index] = el as HTMLDivElement | null; }}
+              ref={(el) => {
+                if (el) {
+                  projectRefs.current.set(project.id, el as HTMLAnchorElement);
+                } else {
+                  projectRefs.current.delete(project.id);
+                }
+              }}
             >
               <div className="relative aspect-[4/5] sm:aspect-[5/6] overflow-hidden rounded-[var(--radius)] bg-neutral-900">
                 <Image

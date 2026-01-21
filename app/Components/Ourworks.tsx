@@ -47,18 +47,20 @@ const portfolioItems: PortfolioItem[] = [
 
 const ProjectSection: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const cardsRef = useRef<Map<number, HTMLDivElement>>(new Map());
 
   useEffect(() => {
     // Only run animation if cards exist
-    if (!sectionRef.current || cardsRef.current.length === 0) return;
+    if (!sectionRef.current || cardsRef.current.size === 0) return;
+
+    let scrollTriggerInstance: ScrollTrigger | null = null;
 
     const ctx = gsap.context(() => {
-      // Initial state - filter out null refs
-      const validCards = cardsRef.current.filter(card => card !== null);
-      if (validCards.length === 0) return;
+      // Get all valid card elements in order
+      const cards = Array.from(cardsRef.current.values());
+      if (cards.length === 0) return;
 
-      gsap.set(validCards, {
+      gsap.set(cards, {
         xPercent: 350,
         y: 0,
         scale: 0.75,
@@ -74,10 +76,14 @@ const ProjectSection: React.FC = () => {
           scrub: true,
           pin: true,
           anticipatePin: 1,
+          onRefresh: (self) => {
+            scrollTriggerInstance = self;
+          },
         },
       });
 
-      cardsRef.current.forEach((card, index) => {
+      portfolioItems.forEach((item, index) => {
+        const card = cardsRef.current.get(item.id);
         if (!card) return;
 
         const t = index * 0.6;
@@ -105,7 +111,58 @@ const ProjectSection: React.FC = () => {
       });
     }, sectionRef);
 
+    // Listen for navigation attempts and kill animations BEFORE navigation
+    const handleLinkClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const link = target.closest('a');
+      
+      if (link && link.href && !link.href.includes('#')) {
+        // Kill the ScrollTrigger immediately
+        if (scrollTriggerInstance) {
+          scrollTriggerInstance.kill(true);
+          scrollTriggerInstance = null;
+        }
+        
+        // Kill all animations
+        const cards = Array.from(cardsRef.current.values());
+        cards.forEach(card => gsap.killTweensOf(card));
+        if (sectionRef.current) gsap.killTweensOf(sectionRef.current);
+      }
+    };
+
+    // Add click listener to document
+    document.addEventListener('click', handleLinkClick, true);
+
     return () => {
+      // Remove click listener
+      document.removeEventListener('click', handleLinkClick, true);
+
+      // Kill the ScrollTrigger
+      if (scrollTriggerInstance) {
+        scrollTriggerInstance.kill(true);
+      }
+
+      // Get all ScrollTriggers and kill the ones associated with this section
+      const allTriggers = ScrollTrigger.getAll();
+      allTriggers.forEach(trigger => {
+        if (trigger.trigger === sectionRef.current || 
+            (sectionRef.current && sectionRef.current.contains(trigger.trigger as Node))) {
+          trigger.kill(true);
+        }
+      });
+
+      // Kill all animations on cards
+      const cards = Array.from(cardsRef.current.values());
+      cards.forEach(card => {
+        gsap.killTweensOf(card);
+      });
+
+      // Kill animations on section
+      if (sectionRef.current) {
+        gsap.killTweensOf(sectionRef.current);
+      }
+
+      // Revert the context last
       ctx.revert();
     };
   }, []);
@@ -148,7 +205,13 @@ const ProjectSection: React.FC = () => {
             {portfolioItems.map((item, i) => (
               <div
                 key={item.id}
-                ref={(el) => { cardsRef.current[i] = el; }}
+                ref={(el) => {
+                  if (el) {
+                    cardsRef.current.set(item.id, el);
+                  } else {
+                    cardsRef.current.delete(item.id);
+                  }
+                }}
                 className="relative rounded-xl overflow-hidden  shadow-2xl border  will-change-transform backdrop-blur-sm"
               >
                 <div className="relative w-full h-64 sm:h-80 lg:h-96 overflow-hidden">

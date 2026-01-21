@@ -120,92 +120,104 @@ const ServicesSection: React.FC = () => {
   // Initial scroll-triggered animations
   useEffect(() => {
     if (!hasAnimated.current) {
-      // Header animation
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current.children,
-          {
-            opacity: 0,
-            y: 60,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.2,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 80%',
-              toggleActions: 'play none none none',
+      const ctx = gsap.context(() => {
+        // Header animation
+        if (headerRef.current) {
+          gsap.fromTo(
+            headerRef.current.children,
+            {
+              opacity: 0,
+              y: 60,
             },
-          }
-        );
-      }
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              stagger: 0.2,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: headerRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        }
 
-      // Service buttons stagger animation
-      if (servicesListRef.current) {
-        const buttons = servicesListRef.current.querySelectorAll('button');
-        gsap.fromTo(
-          buttons,
-          {
-            opacity: 0,
-            x: -30,
-          },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: servicesListRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none none',
+        // Service buttons stagger animation
+        if (servicesListRef.current) {
+          const buttons = servicesListRef.current.querySelectorAll('button');
+          gsap.fromTo(
+            buttons,
+            {
+              opacity: 0,
+              x: -30,
             },
-          }
-        );
-      }
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: servicesListRef.current,
+                start: 'top 75%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        }
 
-      // Content area animation
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current,
-          {
-            opacity: 0,
-            x: 30,
-          },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.8,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: contentRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none none',
+        // Content area animation
+        if (contentRef.current) {
+          gsap.fromTo(
+            contentRef.current,
+            {
+              opacity: 0,
+              x: 30,
             },
-          }
-        );
-      }
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.8,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: contentRef.current,
+                start: 'top 75%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        }
 
-      hasAnimated.current = true;
+        hasAnimated.current = true;
+      });
+
+      return () => {
+        ctx.revert();
+      };
     }
   }, []);
 
   useEffect(() => {
-    // Animate in new content when service changes
-    const tl = gsap.timeline();
-    
-    tl.fromTo([descriptionRef.current, detailsRef.current], 
-      { opacity: 0, x: -20 },
-      { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', stagger: 0.1 }
-    )
-    .fromTo(iconRef.current,
-      { opacity: 0, scale: 0.8, rotation: 15 },
-      { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(1.7)' },
-      0
-    );
+    const ctx = gsap.context(() => {
+      // Animate in new content when service changes
+      const tl = gsap.timeline();
+      
+      tl.fromTo([descriptionRef.current, detailsRef.current], 
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out', stagger: 0.1 }
+      )
+      .fromTo(iconRef.current,
+        { opacity: 0, scale: 0.8, rotation: 15 },
+        { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(1.7)' },
+        0
+      );
+    });
+
+    return () => {
+      ctx.revert();
+    };
   }, [activeService]);
 
   return (

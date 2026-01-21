@@ -38,15 +38,15 @@ const steps = [
 ]
 
 const WhatHappensNext = () => {
-	const [activeStep, setActiveStep] = useState<number>(0)
+	const [activeStep, setActiveStep] = useState<string>('01')
 
 	// Animation Refs
 	const containerRef = useRef<HTMLDivElement>(null)
 	const badgeRef = useRef<HTMLDivElement>(null)
 	const titleRef = useRef<HTMLHeadingElement>(null)
 	const descRef = useRef<HTMLParagraphElement>(null)
-	const stepsRef = useRef<(HTMLDivElement | null)[]>([])
-	const textRefs = useRef<(HTMLDivElement | null)[]>([])
+	const stepsRef = useRef<Map<string, HTMLDivElement>>(new Map())
+	const textRefs = useRef<Map<string, HTMLDivElement>>(new Map())
 
 	useEffect(() => {
 		let ctx: any
@@ -72,8 +72,8 @@ const WhatHappensNext = () => {
 						y: 30,
 					})
 				}
-				if (stepsRef.current) {
-					const validSteps = Array.from(stepsRef.current).filter(el => el);
+				if (stepsRef.current.size > 0) {
+					const validSteps = Array.from(stepsRef.current.values());
 					if (validSteps.length > 0) {
 						gsap.set(validSteps, {opacity: 0, y: 60})
 					}
@@ -91,19 +91,20 @@ const WhatHappensNext = () => {
 				}
 
 				// 2. Steps Sequence (Slide Up)
-				if (stepsRef.current && stepsRef.current.length > 0) {
+				if (stepsRef.current.size > 0) {
+					const validSteps = Array.from(stepsRef.current.values());
 					tl.to(
-						stepsRef.current,
+						validSteps,
 						{
 							opacity: 1,
 							y: 0,
-							duration: 1.2, // Slightly slower for elegance
+							duration: 1.2,
 							stagger: 0.15,
 							ease: 'power4.out',
-							clearProps: 'transform', // Important to clear transform so hover effects work cleanly
+							clearProps: 'transform',
 						},
 						'-=0.5'
-					) // Overlap slightly with header animation
+					)
 				}
 			}, containerRef)
 		}
@@ -115,14 +116,14 @@ const WhatHappensNext = () => {
 		}
 	}, [])
 
-	const handleStepChange = (index: number) => {
-		if (activeStep === index) return
-		setActiveStep(index)
+	const handleStepChange = (stepId: string) => {
+		if (activeStep === stepId) return
+		setActiveStep(stepId)
 
 		// Animate Accordion Content
 		// We keep this interaction super snappy
-		const activeContent = textRefs.current[index]
-		const otherContents = textRefs.current.filter((_, i) => i !== index)
+		const activeContent = textRefs.current.get(stepId)
+		const otherContents = Array.from(textRefs.current.values()).filter((el) => el !== activeContent)
 
 		if (activeContent) {
 			gsap.to(activeContent, {
@@ -179,15 +180,19 @@ const WhatHappensNext = () => {
 
 				<div className='flex flex-col lg:flex-row gap-4 h-auto lg:h-[500px]'>
 					{steps.map((step, index) => {
-						const isActive = activeStep === index
+						const isActive = activeStep === step.id
 						return (
 							<div
 								key={step.id}
 								ref={(el) => {
-									stepsRef.current[index] = el
+									if (el) {
+										stepsRef.current.set(step.id, el);
+									} else {
+										stepsRef.current.delete(step.id);
+									}
 								}}
-								onMouseEnter={() => handleStepChange(index)}
-								onClick={() => handleStepChange(index)}
+								onMouseEnter={() => handleStepChange(step.id)}
+								onClick={() => handleStepChange(step.id)}
 								className={`
 									relative rounded-3xl overflow-hidden cursor-pointer 
 									border border-zinc-800 transition-[flex-grow,flex-basis,background-color] duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]
@@ -237,7 +242,11 @@ const WhatHappensNext = () => {
 
 									<div
 										ref={(el) => {
-											textRefs.current[index] = el
+											if (el) {
+												textRefs.current.set(step.id, el);
+											} else {
+												textRefs.current.delete(step.id);
+											}
 										}}
 										className='overflow-hidden'
 										style={{

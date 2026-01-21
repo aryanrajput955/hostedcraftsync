@@ -17,7 +17,7 @@ export default function ProjectDetailPage() {
 
   const heroRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+  const sectionRefs = useRef<Map<number, HTMLElement>>(new Map());
 
   useEffect(() => {
     if (!project) return;
@@ -33,7 +33,7 @@ export default function ProjectDetailPage() {
       }
 
       // Animate each section
-      sectionRefs.current.forEach((section) => {
+      Array.from(sectionRefs.current.values()).forEach((section) => {
         if (!section) return;
 
         // Animate images
@@ -164,7 +164,16 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Overview Section - Image Left, Content Right */}
-      <section ref={(el) => { sectionRefs.current[0] = el; }} className="py-20 md:py-32">
+      <section
+        ref={(el) => {
+          if (el) {
+            sectionRefs.current.set(0, el);
+          } else {
+            sectionRefs.current.delete(0);
+          }
+        }}
+        className="py-20 md:py-32"
+      >
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Image Left */}
@@ -202,7 +211,16 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* What We Built Section - Content Left, Image Right */}
-      <section ref={(el) => { sectionRefs.current[1] = el; }} className="py-20 md:py-32 bg-neutral-50">
+      <section
+        ref={(el) => {
+          if (el) {
+            sectionRefs.current.set(1, el);
+          } else {
+            sectionRefs.current.delete(1);
+          }
+        }}
+        className="py-20 md:py-32 bg-neutral-50"
+      >
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Content Left */}
@@ -252,7 +270,16 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Impact Section - Full Width with Grid */}
-      <section ref={(el) => { sectionRefs.current[2] = el; }} className="py-20 md:py-32 bg-black text-white">
+      <section
+        ref={(el) => {
+          if (el) {
+            sectionRefs.current.set(2, el);
+          } else {
+            sectionRefs.current.delete(2);
+          }
+        }}
+        className="py-20 md:py-32 bg-black text-white"
+      >
         <div className="max-w-6xl mx-auto px-6 sm:px-10">
           <h2 
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-16 tracking-tight text-center"
@@ -282,7 +309,15 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Expertise Section - Cool Grid Layout */}
-      <section ref={(el) => { sectionRefs.current[3] = el; }} className="py-20 md:py-32 bg-neutral-950 text-white relative overflow-hidden">
+      <section
+        ref={(el) => {
+          if (el) {
+            sectionRefs.current.set(3, el);
+          } else {
+            sectionRefs.current.delete(3);
+          }
+        }}
+        className="py-20 md:py-32 bg-neutral-950 text-white relative overflow-hidden">
         {/* Animated background */}
         <div className="absolute inset-0 opacity-[0.03]">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem]" />
