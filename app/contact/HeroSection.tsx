@@ -40,66 +40,89 @@ const HeroSection = () => {
 		const ctx = gsap.context(() => {
 			const tl = gsap.timeline({defaults: {ease: 'power3.out'}})
 
-			// Initial State Setters (prevent FOUC)
-			gsap.set([leftPanelRef.current, rightPanelRef.current], {
-				opacity: 0,
-				y: 50,
-			})
-			gsap.set([badgeRef.current, titleRef.current, descRef.current], {
-				opacity: 0,
-				y: 20,
-			})
-			gsap.set(contactItemsRef.current!.children, {opacity: 0, x: -20})
+			// Initial State Setters (prevent FOUC) - filter null refs
+			const validPanels = [leftPanelRef.current, rightPanelRef.current].filter(ref => ref !== null);
+			if (validPanels.length === 2) {
+				gsap.set(validPanels, {
+					opacity: 0,
+					y: 50,
+				})
+			}
+			
+			const validHeaders = [badgeRef.current, titleRef.current, descRef.current].filter(ref => ref !== null);
+			if (validHeaders.length === 3) {
+				gsap.set(validHeaders, {
+					opacity: 0,
+					y: 20,
+				})
+			}
+			
+			if (contactItemsRef.current) {
+				const items = Array.from(contactItemsRef.current.children).filter(el => el);
+				if (items.length > 0) {
+					gsap.set(items, {opacity: 0, x: -20})
+				}
+			}
 
 			// 1. Panels Entrance (Staggered)
-			tl.to([leftPanelRef.current, rightPanelRef.current], {
-				opacity: 1,
-				y: 0,
-				duration: 1.2,
-				stagger: 0.2,
-			})
-
-			// 2. Left Panel Content Stagger
-			tl.to(
-				[badgeRef.current, titleRef.current, descRef.current],
-				{
+			if (validPanels.length === 2) {
+				tl.to(validPanels, {
 					opacity: 1,
 					y: 0,
-					duration: 0.8,
-					stagger: 0.15,
-				},
-				'-=0.8'
-			)
+					duration: 1.2,
+					stagger: 0.2,
+				})
+			}
 
-			// 3. Contact Items Stagger
-			tl.to(
-				contactItemsRef.current!.children,
-				{
-					opacity: 1,
-					x: 0,
-					duration: 0.6,
-					stagger: 0.1,
-					clearProps: 'transform',
-				},
-				'-=0.6'
-			)
-
-			// 4. Right Panel (Form) Stagger
-			// Targeting form children for a cascading effect
-			if (formRef.current) {
-				const formElements = formRef.current.children
-				gsap.fromTo(
-					formElements,
-					{opacity: 0, y: 20},
+			// 2. Left Panel Content Stagger
+			if (validHeaders.length === 3) {
+				tl.to(
+					validHeaders,
 					{
 						opacity: 1,
 						y: 0,
-						duration: 0.6,
-						stagger: 0.1,
-						ease: 'power2.out',
-						delay: 0.5, // Start after panels appear
-					}
+						duration: 0.8,
+						stagger: 0.15,
+					},
+					'-=0.8'
 				)
+			}
+
+			// 3. Contact Items Stagger
+			if (contactItemsRef.current) {
+				const items = Array.from(contactItemsRef.current.children).filter(el => el);
+				if (items.length > 0) {
+					tl.to(
+						items,
+						{
+							opacity: 1,
+							x: 0,
+							duration: 0.6,
+							stagger: 0.1,
+							clearProps: 'transform',
+						},
+						'-=0.6'
+					)
+				}
+			}
+
+			// 4. Right Panel (Form) Stagger
+			if (formRef.current) {
+				const formElements = Array.from(formRef.current.children).filter(el => el);
+				if (formElements.length > 0) {
+					gsap.fromTo(
+						formElements,
+						{opacity: 0, y: 20},
+						{
+							opacity: 1,
+							y: 0,
+							duration: 0.6,
+							stagger: 0.1,
+							ease: 'power2.out',
+							delay: 0.5,
+						}
+					)
+				}
 			}
 		}, containerRef)
 

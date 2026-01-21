@@ -50,9 +50,15 @@ const ProjectSection: React.FC = () => {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
+    // Only run animation if cards exist
+    if (!sectionRef.current || cardsRef.current.length === 0) return;
+
     const ctx = gsap.context(() => {
-      // Initial state
-      gsap.set(cardsRef.current, {
+      // Initial state - filter out null refs
+      const validCards = cardsRef.current.filter(card => card !== null);
+      if (validCards.length === 0) return;
+
+      gsap.set(validCards, {
         xPercent: 350,
         y: 0,
         scale: 0.75,
@@ -64,7 +70,7 @@ const ProjectSection: React.FC = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=500%', // Extend scroll distance for dramatic effect
+          end: '+=500%',
           scrub: true,
           pin: true,
           anticipatePin: 1,

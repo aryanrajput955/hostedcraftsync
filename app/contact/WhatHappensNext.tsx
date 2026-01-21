@@ -72,8 +72,11 @@ const WhatHappensNext = () => {
 						y: 30,
 					})
 				}
-				if (stepsRef.current && stepsRef.current.length > 0) {
-					gsap.set(stepsRef.current, {opacity: 0, y: 60})
+				if (stepsRef.current) {
+					const validSteps = Array.from(stepsRef.current).filter(el => el);
+					if (validSteps.length > 0) {
+						gsap.set(validSteps, {opacity: 0, y: 60})
+					}
 				}
 
 				// 1. Header Sequence (Cascading)
