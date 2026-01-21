@@ -251,7 +251,7 @@ const ServicesPage = () => {
     );
 
     // Enhanced service cards scroll animations
-    gsap.utils.toArray('.service-card').forEach((card, index) => {
+    gsap.utils.toArray('.service-card').forEach((card) => {
       gsap.fromTo(card,
         {
           opacity: 0,
@@ -423,9 +423,9 @@ const ServicesPage = () => {
               <div className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 sm:gap-12 items-center relative z-10`}>
                 {/* Image Section */}
                 <div className="w-full lg:w-1/2 group">
-                  <div className="relative h-[300px] sm:h-[400px] lg:h-[550px] overflow-hidden rounded-xl shadow-2xl">
+                  <div className="relative h-75 sm:h-100 lg:h-137.5 overflow-hidden rounded-xl shadow-2xl">
                     {/* Gradient overlay */}
-                    <div className={`image-overlay absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-30 mix-blend-multiply z-10 transition-opacity duration-700 group-hover:opacity-15`}></div>
+                    <div className={`image-overlay absolute inset-0 bg-linear-to-br ${service.gradient} opacity-30 mix-blend-multiply z-10 transition-opacity duration-700 group-hover:opacity-15`}></div>
                     
                     {/* Image */}
                     <Image

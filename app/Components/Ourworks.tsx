@@ -107,7 +107,7 @@ const ProjectSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative h-screen bg-[var(--snow-white)] overflow-hidden"
+      className="relative h-screen bg-(--snow-white) overflow-hidden"
       style={{ fontFamily: 'var(--font-descriptive)' }}
     >
       <div className="h-screen flex items-center justify-center">
@@ -115,7 +115,7 @@ const ProjectSection: React.FC = () => {
           {/* Header */}
           <div className="text-center mb-10 md:mb-16">
             <h2 
-              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase text-[var(--navy-dark)]"
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase text-(--navy-dark)"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
              What We’ve Built
@@ -123,7 +123,7 @@ const ProjectSection: React.FC = () => {
             </h2>
 
             <h2 
-              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase text-[var(--navy-dark)]"
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase text-(--navy-dark)"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
               our <span className=" italic font-serif">creations</span>
@@ -168,9 +168,9 @@ const ProjectSection: React.FC = () => {
                   )}
 
                   {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--navy-dark)]/70 via-[var(--navy-dark)]/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-0 p-4 sm:p-6 text-[var(--snow-white)]">
-                      <p className="text-xs sm:text-sm text-[var(--emerald-accent)] font-semibold mb-1">
+                  <div className="absolute inset-0 bg-linear-to-t from-(--navy-dark)/70 via-(--navy-dark)/30 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute bottom-0 p-4 sm:p-6 text-(--snow-white)">
+                      <p className="text-xs sm:text-sm text-(--emerald-accent) font-semibold mb-1">
                         {item.category}
                       </p>
                       <h3 className="text-lg sm:text-xl md:text-2xl font-bold">
@@ -181,7 +181,7 @@ const ProjectSection: React.FC = () => {
 
                   {/* Shine Effect */}
                   <div className="absolute inset-0 pointer-events-none opacity-0 hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--snow-white)]/40 to-transparent -skew-x-12 -translate-x-full hover:translate-x-full transition-transform duration-1000 ease-out" />
+                    <div className="absolute inset-0 bg-linear-to-r from-transparent via-(--snow-white)/40 to-transparent -skew-x-12 -translate-x-full hover:translate-x-full transition-transform duration-1000 ease-out" />
                   </div>
                 </div>
               </div>

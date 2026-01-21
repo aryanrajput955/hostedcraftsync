@@ -180,7 +180,7 @@ export default function BlogPost() {
 					className='w-full h-full object-cover opacity-0'
 				/>
 				<div className='absolute bottom-0 left-0 w-full p-8 md:p-16 z-20 bg-linear-to-t from-black/90 via-black/50 to-transparent'>
-					<div className='max-w-[1400px] mx-auto'>
+					<div className='max-w-350 mx-auto'>
 						<div className='mb-6 flex gap-4 items-center'>
 							<span className='bg-white text-black px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase'>
 								{post.category}
@@ -207,7 +207,7 @@ export default function BlogPost() {
 
 			{/* More Insights Section */}
 			<div className='w-full bg-white py-20 px-4 md:py-32 border-t border-gray-100'>
-				<div className='max-w-[1400px] mx-auto'>
+				<div className='max-w-350 mx-auto'>
 					<h3 className='font-heading text-4xl md:text-5xl font-bold text-black mb-16'>More Insights</h3>
 					
 					<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>

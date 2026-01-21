@@ -106,7 +106,7 @@ export default function BlogPage() {
 
 	return (
 		<main className='min-h-screen bg-black w-full'>
-			<div className='max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-44 pb-12'>
+			<div className='max-w-350 mx-auto px-4 sm:px-6 lg:px-8 pt-44 pb-12'>
 				{/* Header Section */}
 				<div className='flex flex-col gap-12 mb-16'>
 					{/* Top - Headline */}
@@ -146,7 +146,7 @@ export default function BlogPage() {
 								<div className='relative'>
 									<button
 										onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-										className='hidden sm:flex items-center gap-2 bg-[#1c1c1c] rounded-full border border-[#333] px-4 h-[54px] hover:border-[#444] transition-colors cursor-pointer select-none text-xs font-bold text-zinc-400 hover:text-white font-descriptive tracking-wide'>
+										className='hidden sm:flex items-center gap-2 bg-[#1c1c1c] rounded-full border border-[#333] px-4 h-13.5 hover:border-[#444] transition-colors cursor-pointer select-none text-xs font-bold text-zinc-400 hover:text-white font-descriptive tracking-wide'>
 										{selectedCategory}
 										<ChevronDown
 											size={14}
@@ -176,7 +176,7 @@ export default function BlogPage() {
 								</div>
 
 								{/* Search Button */}
-								<button className='bg-white text-black px-8 h-[54px] rounded-full text-xs font-bold tracking-wider font-descriptive hover:bg-gray-200 transition-colors shadow-lg shadow-white/5'>
+								<button className='bg-white text-black px-8 h-13.5 rounded-full text-xs font-bold tracking-wider font-descriptive hover:bg-gray-200 transition-colors shadow-lg shadow-white/5'>
 									SEARCH
 								</button>
 							</div>

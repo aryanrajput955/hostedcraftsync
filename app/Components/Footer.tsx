@@ -1,26 +1,11 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Linkedin, Instagram, Facebook, Send, ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setIsSubscribed(true);
-      setTimeout(() => {
-        setEmail('');
-        setIsSubscribed(false);
-      }, 3000);
-    }
-  };
-
   const services = [
     'Custom Software Development',
     'AI & Machine Learning Solutions',
@@ -47,7 +32,7 @@ export default function Footer() {
     <footer className="relative bg-black text-white overflow-hidden">
       {/* Subtle background gradient */}
       <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[150px]" />
+        <div className="absolute top-0 right-0 w-200 h-200 bg-primary/20 rounded-full blur-[150px]" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 py-16">

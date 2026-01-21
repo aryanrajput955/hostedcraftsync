@@ -275,7 +275,7 @@ export default function ProjectsPage() {
       // Trigger animation based on layout
       animateLayout(activeProject.layout);
     }
-  }, [activeProject?.id]);
+  }, [activeProject, isHovering]);
 
   // Set default background on mount
   useEffect(() => {
@@ -342,7 +342,7 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={previewRef} className="absolute top-16 right-16">
-            <div className="project-image-container-large rounded-2xl w-[450px] h-[350px] overflow-hidden flex items-center justify-center relative">
+            <div className="project-image-container-large rounded-2xl w-112.5 h-87.5 overflow-hidden flex items-center justify-center relative">
               <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
@@ -382,7 +382,7 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={previewRef} className="absolute bottom-32 right-16">
-            <div className="project-image-container rounded-2xl w-[500px] h-[400px] overflow-hidden flex items-center justify-center relative">
+            <div className="project-image-container rounded-2xl w-125 h-100 overflow-hidden flex items-center justify-center relative">
               <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
@@ -405,7 +405,7 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={contentRef} className="absolute bottom-32 left-16">
-            <div className="project-image-container-large rounded-2xl w-[450px] h-[350px] overflow-hidden flex items-center justify-center relative">
+            <div className="project-image-container-large rounded-2xl w-112.5 h-87.5 overflow-hidden flex items-center justify-center relative">
               <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
@@ -456,7 +456,7 @@ export default function ProjectsPage() {
           className="absolute top-0 left-0 w-full h-full bg-cover bg-center bg-no-repeat transition-opacity duration-500"
           style={{ opacity: isHovering ? 1 : 0 }}
         />
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-black/70 via-black/40 to-black/20" />
+        <div className="absolute top-0 left-0 w-full h-full bg-linear-to-r from-black/70 via-black/40 to-black/20" />
       </div>
 
       {/* Floating Navigation Buttons */}

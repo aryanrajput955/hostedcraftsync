@@ -23,7 +23,7 @@ const HeroSection: React.FC = () => {
 
   useEffect(() => {
     const tl = gsap.timeline();
-    const animations: gsap.core.Tween[] = [];
+    const animations: (gsap.core.Tween | gsap.core.Timeline)[] = [];
 
     // Epic text reveal animation
     if (textRef.current?.children) {
