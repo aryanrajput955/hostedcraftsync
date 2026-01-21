@@ -5,6 +5,7 @@ import {Search, ChevronDown} from 'lucide-react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import Link from 'next/link'
+import Image from 'next/image'
 import AboutUsCTA from '../about-us/AboutUsCTA'
 
 export default function BlogPage() {
@@ -224,14 +225,16 @@ export default function BlogPage() {
 							href={`/blogs/${post.id}`}
 							className='block h-full opacity-0'>
 							<article className='group flex flex-col h-full bg-white rounded-[32px_8px_32px_8px] overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-white/10'>
-								{/* Image Container */}
-								<div className='relative w-full h-64 overflow-hidden bg-gray-200 shrink-0'>
-									<img
-										src={post.image}
-										alt={post.title}
-										className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
-									/>
-								</div>
+							{/* Image Container */}
+							<div className='relative w-full h-64 overflow-hidden bg-gray-200 shrink-0'>
+								<Image
+									src={post.image}
+									alt={post.title}
+									fill
+									sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+									className='object-cover'
+								/>
+							</div>
 
 								{/* Card Body */}
 								<div className='p-8 flex-1 flex flex-col'>

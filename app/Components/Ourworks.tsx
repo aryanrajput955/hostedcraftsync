@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -157,10 +158,11 @@ const ProjectSection: React.FC = () => {
                       <source src={item.src} type="video/mp4" />
                     </video>
                   ) : (
-                    <img
+                    <Image
                       src={item.src}
                       alt={item.title}
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="w-full h-full object-cover"
                     />
                   )}

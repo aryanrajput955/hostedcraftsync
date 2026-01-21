@@ -2,8 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Footer from '../Components/Footer';
-
+import Image from 'next/image';
 gsap.registerPlugin(ScrollTrigger);
 
 const ServicesPage = () => {
@@ -429,9 +428,11 @@ const ServicesPage = () => {
                     <div className={`image-overlay absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-30 mix-blend-multiply z-10 transition-opacity duration-700 group-hover:opacity-15`}></div>
                     
                     {/* Image */}
-                    <img
+                    <Image
                       src={service.image}
                       alt={service.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
                       className="service-image w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                     />
                     
@@ -626,9 +627,11 @@ const ServicesPage = () => {
               >
                 {/* Image Section */}
                 <div className="relative h-48 sm:h-64 overflow-hidden">
-                  <img
+                  <Image
                     src={study.image}
                     alt={study.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                 </div>
@@ -654,7 +657,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      <Footer />
+
     </div>
   );
 };

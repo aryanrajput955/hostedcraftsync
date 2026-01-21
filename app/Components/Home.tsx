@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 
 const HeroSection: React.FC = () => {
@@ -116,12 +117,14 @@ const HeroSection: React.FC = () => {
       elements.push(
         <div 
           key={`img-${idx}`} 
-          className="w-full mb-4 overflow-hidden rounded-md"
+          className="w-full mb-4 overflow-hidden rounded-md relative"
           style={{ height: '20rem', minHeight: '20rem' }}
         >
-          <img 
+          <Image 
             src={img} 
             alt={`Gallery ${idx}`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="w-full h-full object-cover hover:scale-110 transition-all duration-700"
           />
         </div>

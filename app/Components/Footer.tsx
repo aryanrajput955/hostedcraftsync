@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Linkedin, Instagram, Facebook, Send, ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
@@ -60,9 +61,11 @@ export default function Footer() {
         >
           {/* Logo */}
           <div className="flex flex-col gap-4">
-            <img 
+            <Image 
               src="/logo.png" 
               alt="TheCraftsync Logo" 
+              width={64}
+              height={64}
               className="h-16 w-16"
             />
             <div>

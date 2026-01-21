@@ -1,5 +1,5 @@
 'use client';
-
+import NextImage from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
@@ -300,10 +300,12 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={contentRef} className="absolute bottom-32 left-0">
-            <div className="project-image-container rounded-2xl w-[500px] h-[400px] overflow-hidden flex items-center justify-center">
-              <img 
+            <div className="project-image-container rounded-2xl w-[500px] h-[400px] overflow-hidden flex items-center justify-center relative">
+              <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
+                fill
+                sizes="(max-width: 640px) 100vw, 500px"
                 className="max-w-full max-h-full object-contain rounded-lg"
               />
             </div>
@@ -340,10 +342,12 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={previewRef} className="absolute top-16 right-16">
-            <div className="project-image-container-large rounded-2xl w-[450px] h-[350px] overflow-hidden flex items-center justify-center">
-              <img 
+            <div className="project-image-container-large rounded-2xl w-[450px] h-[350px] overflow-hidden flex items-center justify-center relative">
+              <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
+                fill
+                sizes="(max-width: 640px) 100vw, 450px"
                 className="max-w-full max-h-full object-contain rounded-lg"
               />
             </div>
@@ -378,10 +382,12 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={previewRef} className="absolute bottom-32 right-16">
-            <div className="project-image-container rounded-2xl w-[500px] h-[400px] overflow-hidden flex items-center justify-center">
-              <img 
+            <div className="project-image-container rounded-2xl w-[500px] h-[400px] overflow-hidden flex items-center justify-center relative">
+              <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
+                fill
+                sizes="(max-width: 640px) 100vw, 500px"
                 className="max-w-full max-h-full object-contain rounded-lg"
               />
             </div>
@@ -399,10 +405,12 @@ export default function ProjectsPage() {
           </div>
           
           <div ref={contentRef} className="absolute bottom-32 left-16">
-            <div className="project-image-container-large rounded-2xl w-[450px] h-[350px] overflow-hidden flex items-center justify-center">
-              <img 
+            <div className="project-image-container-large rounded-2xl w-[450px] h-[350px] overflow-hidden flex items-center justify-center relative">
+              <NextImage 
                 src={activeProject.previewImage} 
                 alt={`${activeProject.name} preview`}
+                fill
+                sizes="(max-width: 640px) 100vw, 450px"
                 className="max-w-full max-h-full object-contain rounded-lg"
               />
             </div>

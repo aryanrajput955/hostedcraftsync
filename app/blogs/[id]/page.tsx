@@ -3,6 +3,7 @@
 import React, {useEffect, useRef} from 'react'
 import {useParams} from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import gsap from 'gsap'
 import {ArrowLeft} from 'lucide-react'
 
@@ -169,10 +170,13 @@ export default function BlogPost() {
 			{/* Hero Section */}
 			<div className='relative w-full h-[60vh] md:h-[80vh] overflow-hidden'>
 				<div className='absolute inset-0 bg-black/20 z-10' />
-				<img
+				<Image
 					ref={heroRef}
 					src={post.image}
 					alt={post.title}
+					fill
+					sizes="100vw"
+					priority
 					className='w-full h-full object-cover opacity-0'
 				/>
 				<div className='absolute bottom-0 left-0 w-full p-8 md:p-16 z-20 bg-linear-to-t from-black/90 via-black/50 to-transparent'>
@@ -213,14 +217,16 @@ export default function BlogPost() {
 								href={`/blogs/${relatedPost.id}`}
 								className='block h-full'>
 								<article className='group flex flex-col h-full bg-white rounded-[32px_8px_32px_8px] overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/5'>
-									{/* Image Container */}
-									<div className='relative w-full h-64 overflow-hidden bg-gray-200 shrink-0'>
-										<img
-											src={relatedPost.image}
-											alt={relatedPost.title}
-											className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
-										/>
-									</div>
+							{/* Image Container */}
+							<div className='relative w-full h-64 overflow-hidden bg-gray-200 shrink-0'>
+								<Image
+									src={relatedPost.image}
+									alt={relatedPost.title}
+									fill
+									sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+									className='object-cover'
+								/>
+							</div>
 
 									{/* Card Body */}
 									<div className='p-8 flex-1 flex flex-col'>
