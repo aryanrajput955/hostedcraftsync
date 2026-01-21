@@ -1,0 +1,68 @@
+/* Projects Page Responsive Styles */
+
+/* Performance Optimizations */
+.project-title,
+.project-title-large,
+.project-image-container,
+.project-image-container-large,
+.project-description,
+.project-type {
+	will-change: transform, opacity;
+	transform-style: preserve-3d;
+	backface-visibility: hidden;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Responsive sizing for large screens (1920px+) */
+@media (min-width: 1920px) {
+	.project-title {
+		font-size: 10rem !important;
+	}
+	
+	.project-title-large {
+		font-size: 14rem !important;
+	}
+	
+	.project-type {
+		font-size: 1.5rem !important;
+	}
+	
+	.project-description {
+		font-size: 1.25rem !important;
+	}
+	
+	.project-image-container {
+		max-width: 50rem !important;
+	}
+	
+	.project-image-container-large {
+		max-width: 42rem !important;
+	}
+}
+
+/* Even larger for ultra-wide screens (2400px+) */
+@media (min-width: 2400px) {
+	.project-title {
+		font-size: 12rem !important;
+	}
+	
+	.project-title-large {
+		font-size: 16rem !important;
+	}
+	
+	.project-type {
+		font-size: 1.75rem !important;
+	}
+	
+	.project-description {
+		font-size: 1.5rem !important;
+	}
+	
+	.project-image-container {
+		max-width: 60rem !important;
+	}
+	
+	.project-image-container-large {
+		max-width: 50rem !important;
+	}
+}
